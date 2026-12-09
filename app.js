@@ -1,0 +1,31 @@
+(function(){
+  var labels={garden:"Garden and outdoor",party:"Party and music",home:"Home and indoor"};
+  var order=["garden","party","home"];
+  var cards=[].slice.call(document.querySelectorAll("#grid .card"));
+  var box=document.getElementById("filters");
+  var present=order.filter(function(c){return cards.some(function(k){return k.dataset.c===c;});});
+  function show(cat){
+    cards.forEach(function(k){k.classList.toggle("hidden",cat!=="all"&&k.dataset.c!==cat);});
+    [].forEach.call(box.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.f===cat));});
+  }
+  if(present.length>1){
+    [["all","All"]].concat(present.map(function(c){return [c,labels[c]];})).forEach(function(p){
+      var b=document.createElement("button");b.type="button";b.dataset.f=p[0];b.textContent=p[1];
+      b.addEventListener("click",function(){show(p[0]);});box.appendChild(b);
+    });
+    show("all");
+  }
+  var sel=document.getElementById("sel");
+  [].forEach.call(document.querySelectorAll("a.book"),function(a){
+    a.addEventListener("click",function(){
+      var n=a.dataset.item.replace(/&amp;/g,"&");
+      for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===n){sel.selectedIndex=i;break;}}
+    });
+  });
+  var d1=document.getElementById("d1"),d2=document.getElementById("d2");
+  function iso(d){var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day;}
+  var today=iso(new Date());
+  d1.min=today;d2.min=today;
+  d1.addEventListener("change",function(){d2.min=d1.value||today;if(d2.value&&d2.value<d1.value){d2.value=d1.value;}});
+  document.getElementById("yr").textContent=new Date().getFullYear();
+})();
