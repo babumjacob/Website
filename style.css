@@ -72,3 +72,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .page p,.page li{color:#2c3d32}
 @media(max-width:560px){nav a.l{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+/* "Book this" ബട്ടൺ കൂടുതൽ അട്രാക്റ്റീവ് ആക്കാൻ */
+.card .book {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 20px;
+  background-color: #1f4a31;
+  color: #f2c230;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.card .book:hover {
+  background-color: #163623;
+  transform: translateY(-2px);
+}
+
+/* Full day / എമൗണ്ട് ബോക്സ് ക്ലിക്ക് ചെയ്യാൻ */
+.card .rates {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.card .rates:hover {
+  background-color: rgba(242, 194, 48, 0.15);
+}
