@@ -29,3 +29,11 @@
   d1.addEventListener("change",function(){d2.min=d1.value||today;if(d2.value&&d2.value<d1.value){d2.value=d1.value;}});
   document.getElementById("yr").textContent=new Date().getFullYear();
 })();
+// കാർഡിലെ എമൗണ്ട് / Full day ഭാഗത്ത് ക്ലിക്ക് ചെയ്താലും ബുക്കിംഗ് ഫോമിലേക്ക് പോകാൻ
+document.querySelectorAll('.card .rates').forEach(rateBox => {
+  rateBox.title = 'Click to book this item';
+  rateBox.addEventListener('click', () => {
+    const bookBtn = rateBox.closest('.card').querySelector('.book');
+    if (bookBtn) bookBtn.click();
+  });
+});
