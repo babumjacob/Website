@@ -1,3 +1,16 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const params = new URLSearchParams(window.location.search);
+  const item = params.get("item");
+  const select = document.getElementById("sel");
+  if (item && select) {
+    const match = Array.from(select.options).find(
+      (opt) => opt.textContent.trim().toLowerCase() === item.trim().toLowerCase()
+    );
+    if (match) {
+      select.value = match.value;
+    }
+  }
+});
 (function(){
   var labels={garden:"Garden and outdoor",party:"Party and music",home:"Home and indoor"};
   var order=["garden","party","home"];
