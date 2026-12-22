@@ -1,5 +1,6 @@
-/* Complete Hire Pahiatua - Final 10/10 Style */
+/* Complete Hire Pahiatua - Final Fix */
 :root{
+  color-scheme:light;
   --green:#1f4a31; --green-dark:#132f1f; --pine:#15271c;
   --yellow:#f2c230; --yellow-hover:#e2b018;
   --bg:#f4f6f1; --surface:#ffffff; --surface-alt:#eef3ec;
@@ -23,7 +24,7 @@ header :focus-visible{outline-color:var(--yellow)}
 header{position:sticky;top:0;z-index:100;background:rgba(31,74,49,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.14);color:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
 .logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.02em;white-space:nowrap;flex-shrink:0}
-.logo-icon{width:44px;height:44px;object-fit:cover;object-position:center 28%;border-radius:10px;background:#f9f7f0;border:1px solid rgba(255,255,255,.25);flex-shrink:0}
+.logo-icon{width:44px;height:44px;object-fit:contain;object-position:center;padding:4px;border-radius:10px;background:#f9f7f0;border:1px solid rgba(255,255,255,.25);flex-shrink:0}
 nav{display:flex;align-items:center;gap:6px;flex-shrink:0}
 nav a.l{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:rgba(255,255,255,.92);text-decoration:none;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
 nav a.l:hover{color:var(--yellow);background:rgba(242,194,48,.16);border-color:rgba(242,194,48,.45)}
