@@ -667,3 +667,34 @@ footer .wrap {
     padding: 18px;
   }
 }
+header .wrap {
+  gap: 12px;
+}
+
+.logo img {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+nav a.l {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+nav a.l:hover {
+  background: rgba(242, 194, 48, 0.16);
+  border-color: rgba(242, 194, 48, 0.45);
+}
+
+@media (max-width: 460px) {
+  .logo span {
+    display: none;
+  }
+
+  header .btn {
+    padding: 8px 13px;
+    font-size: 0.95rem;
+  }
+}
