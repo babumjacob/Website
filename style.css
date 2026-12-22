@@ -23,3 +23,37 @@
     padding: 40px 0;
   }
 }
+@media (max-width: 640px) {
+  header .wrap {
+    min-height: 60px;
+    padding-block: 6px;
+    gap: 8px;
+  }
+
+  .logo {
+    font-size: 1.15rem;
+    gap: 8px;
+  }
+
+  .logo span {
+    white-space: nowrap;
+  }
+
+  .logo img {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+  }
+
+  nav {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  header .btn {
+    padding: 7px 10px;
+    font-size: 0.88rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
