@@ -11,7 +11,7 @@
         "Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",
         "carpet cleaner"
       ],
-      "rate": 40,
+      "rate": 30,
       "unit": "6 hours",
       "bond": 65,
       "cost": 646
@@ -23,7 +23,7 @@
         "Mower",
         "lawn mower"
       ],
-      "rate": 45,
+      "rate": 30,
       "unit": "day",
       "bond": 0,
       "cost": 1000
@@ -36,7 +36,7 @@
         "line trimmer",
         "trimmer"
       ],
-      "rate": 35,
+      "rate": 20,
       "unit": "day",
       "bond": 54,
       "cost": 540.01
@@ -60,7 +60,7 @@
       "aliases": [
         "chainsaw"
       ],
-      "rate": 35,
+      "rate": 20,
       "unit": "day",
       "bond": 0,
       "cost": 100,
