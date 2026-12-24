@@ -110,3 +110,89 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
     });
   }).catch(function(){ /* keep static fallback rates */ });
 })();
+
+// Date-aware Special Offer box (Pacific/Auckland). Prices always come from
+// rates.json; special days only change the headline and which listed items
+// are featured -- no invented prices or discounts.
+(function(){
+  var FALLBACK={
+    "stihl-fsa-110-r-line-trimmer":{name:"STIHL FSA 110 R Battery Line Trimmer",rate:20,unit:"day",bond:54},
+    "meta-quest-3s":{name:"Meta Quest 3S VR Headset",rate:30,unit:"day",bond:0},
+    "stihl-rma-448-3-pv-lawn-mower":{name:"STIHL RMA 448.3 PV Lawn Mower",rate:30,unit:"day",bond:0},
+    "mi-portable-bluetooth-speaker":{name:"Mi Portable Bluetooth Speaker",rate:10,unit:"day",bond:0},
+    "outdoor-table-and-2-chairs":{name:"Outdoor Table and 2 Chairs",rate:10,unit:"day",bond:0},
+    "over-ear-headphones":{name:"Over-Ear Headphones",rate:20,unit:"day",bond:0},
+    "bissell-proheat-2x-revolution-carpet-cleaner":{name:"Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",rate:30,unit:"6 hours",bond:65},
+    "bissell-powerforce-helix-vacuum":{name:"Bissell PowerForce Helix Vacuum",rate:15,unit:"day",bond:50},
+    "garden-hose-reel":{name:"Garden Hose Reel",rate:10,unit:"day",bond:40},
+    "garden-rake":{name:"Garden Rake",rate:4,unit:"day",bond:0},
+    "snapper-18v-cordless-chainsaw":{name:"Snapper 18V Cordless Chainsaw",rate:20,unit:"day",bond:0}
+  };
+  var MATARIKI={2026:"07-10",2027:"06-25",2028:"07-14",2029:"07-06",2030:"06-21"};
+  function nthWeekday(year,month,weekday,n){ // month 1-12, weekday 0=Sun
+    var d=new Date(Date.UTC(year,month-1,1));
+    var offset=(weekday-d.getUTCDay()+7)%7;
+    return 1+offset+(n-1)*7;
+  }
+  function specialDay(y,m,d){
+    var md=(m<10?"0":"")+m+"-"+(d<10?"0":"")+d;
+    var open="Open every day 9am–5pm in Pahiatua. Listed rates, no GST charged.";
+    var days={
+      "12-25":{title:"Christmas Special",note:"Merry Christmas! Open Christmas Day 9am–5pm in Pahiatua.",picks:["stihl-fsa-110-r-line-trimmer","meta-quest-3s"]},
+      "12-26":{title:"Boxing Day Picks",note:"Open Boxing Day 9am–5pm in Pahiatua. Listed rates, no GST charged.",picks:["stihl-rma-448-3-pv-lawn-mower","stihl-fsa-110-r-line-trimmer"]},
+      "12-31":{title:"New Year's Eve Picks",note:open,picks:["mi-portable-bluetooth-speaker","meta-quest-3s"]},
+      "01-01":{title:"New Year's Day Picks",note:"Happy New Year! "+open,picks:["mi-portable-bluetooth-speaker","outdoor-table-and-2-chairs"]},
+      "01-02":{title:"New Year Holiday Picks",note:open,picks:["outdoor-table-and-2-chairs","mi-portable-bluetooth-speaker"]},
+      "02-06":{title:"Waitangi Day Picks",note:open,picks:["outdoor-table-and-2-chairs","mi-portable-bluetooth-speaker"]},
+      "02-14":{title:"Valentine's Day Picks",note:open,picks:["mi-portable-bluetooth-speaker","over-ear-headphones"]},
+      "03-08":{title:"International Women's Day Picks",note:open,picks:["meta-quest-3s","mi-portable-bluetooth-speaker"]},
+      "03-17":{title:"St Patrick's Day Picks",note:open,picks:["outdoor-table-and-2-chairs","mi-portable-bluetooth-speaker"]},
+      "04-22":{title:"Earth Day Garden Picks",note:open,picks:["garden-hose-reel","garden-rake"]},
+      "04-25":{title:"ANZAC Day",note:"Lest we forget. "+open,picks:["stihl-rma-448-3-pv-lawn-mower","stihl-fsa-110-r-line-trimmer"]},
+      "06-05":{title:"World Environment Day Picks",note:open,picks:["garden-hose-reel","garden-rake"]},
+      "10-31":{title:"Halloween Picks",note:open,picks:["meta-quest-3s","mi-portable-bluetooth-speaker"]},
+      "11-19":{title:"International Men's Day Picks",note:open,picks:["stihl-rma-448-3-pv-lawn-mower","meta-quest-3s"]}
+    };
+    if(days[md]) return days[md];
+    if(m===5 && d===nthWeekday(y,5,0,2)) return {title:"Mother's Day Picks",note:open,picks:["bissell-proheat-2x-revolution-carpet-cleaner","bissell-powerforce-helix-vacuum"]};
+    if(m===6 && d===nthWeekday(y,6,1,1)) return {title:"King's Birthday Picks",note:open,picks:["stihl-rma-448-3-pv-lawn-mower","outdoor-table-and-2-chairs"]};
+    if(MATARIKI[y]===md) return {title:"Matariki Picks",note:"Mānawatia a Matariki. "+open,picks:["mi-portable-bluetooth-speaker","outdoor-table-and-2-chairs"]};
+    if(m===9 && d===nthWeekday(y,9,0,1)) return {title:"Father's Day Picks",note:open,picks:["stihl-rma-448-3-pv-lawn-mower","snapper-18v-cordless-chainsaw"]};
+    return null;
+  }
+  function dayOfYear(y,m,d){ return Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/86400000); }
+  function offerFor(y,m,d,items){
+    var sp=specialDay(y,m,d);
+    if(sp) return sp;
+    var ids=items&&items.length?items.map(function(i){return i.id;}):Object.keys(FALLBACK);
+    var start=(dayOfYear(y,m,d)-1)%ids.length;
+    return {title:"Today's Hire Picks",note:"Open every day 9am–5pm in Pahiatua. Listed rates, no GST charged.",picks:[ids[start],ids[(start+1)%ids.length]]};
+  }
+  function nzToday(){
+    var parts=new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var o={}; parts.forEach(function(p){o[p.type]=Number(p.value);});
+    return o;
+  }
+  function money(v){ return "$"+(Number(v)%1===0?String(Number(v)):Number(v).toFixed(2)); }
+  function render(items){
+    var box=document.getElementById("offer-box"); if(!box) return;
+    var t=nzToday(), offer=offerFor(t.year,t.month,t.day,items);
+    var byId={}; (items||[]).forEach(function(i){byId[i.id]=i;});
+    document.getElementById("offer-title").textContent=offer.title;
+    document.getElementById("offer-note").textContent=offer.note;
+    box.setAttribute("aria-label",offer.title+" special offer");
+    var ul=document.getElementById("offer-items"); ul.innerHTML="";
+    offer.picks.forEach(function(id){
+      var it=byId[id]||FALLBACK[id]; if(!it) return;
+      var li=document.createElement("li");
+      var name=document.createElement("span"); name.textContent=it.name;
+      var price=document.createElement("b");
+      price.textContent=money(it.rate)+"/"+(it.unit==="day"?"day":it.unit)+((it.bond||0)===0&&id==="meta-quest-3s"?" · no bond":"");
+      li.appendChild(name); li.appendChild(price); ul.appendChild(li);
+    });
+  }
+  window.CompleteHireOffer={specialDay:specialDay,offerFor:offerFor,nthWeekday:nthWeekday,render:render};
+  render(null);
+  fetch("rates.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(data){render(data.items||[]);}).catch(function(){});
+})();
