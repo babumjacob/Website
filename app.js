@@ -196,3 +196,42 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
   fetch("rates.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(data){render(data.items||[]);}).catch(function(){});
 })();
+
+// Hero offer carousel: special-day offer, Hire Club, bundles.
+(function(){
+  var box=document.getElementById("offer-box"); if(!box) return;
+  var slides=[].slice.call(box.querySelectorAll("[data-slide]"));
+  var dots=[].slice.call(box.querySelectorAll("[data-dot]"));
+  if(slides.length<2) return;
+  var i=0,timer=null;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(sl,k){
+      var on=k===i;
+      sl.classList.toggle("is-active",on);
+      sl.setAttribute("aria-hidden",String(!on));
+      [].forEach.call(sl.querySelectorAll("a,button"),function(el){
+        if(on){el.removeAttribute("tabindex");}else{el.setAttribute("tabindex","-1");}
+      });
+    });
+    dots.forEach(function(d,k){d.classList.toggle("is-active",k===i);});
+  }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  function start(){ if(reduced||timer) return; timer=setInterval(function(){show(i+1);},5500); }
+  dots.forEach(function(d){ d.addEventListener("click",function(){ show(Number(d.dataset.dot)); stop(); start(); }); });
+  box.addEventListener("mouseenter",stop);
+  box.addEventListener("mouseleave",start);
+  box.addEventListener("focusin",stop);
+  box.addEventListener("focusout",function(e){ if(!box.contains(e.relatedTarget)) start(); });
+  var startX=null;
+  box.addEventListener("touchstart",function(e){startX=e.touches[0].clientX;stop();},{passive:true});
+  box.addEventListener("touchend",function(e){
+    if(startX===null) return;
+    var dx=e.changedTouches[0].clientX-startX; startX=null;
+    if(Math.abs(dx)>40) show(i+(dx<0?1:-1));
+    start();
+  },{passive:true});
+  document.addEventListener("visibilitychange",function(){ document.hidden?stop():start(); });
+  show(0); start();
+})();

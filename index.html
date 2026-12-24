@@ -32,6 +32,7 @@
     </a>
     <nav aria-label="Main">
       <a class="l nav-text" href="#gear">Gear</a>
+      <a class="l nav-text nav-offers" href="#offers">Offers</a>
       <a class="l nav-text" href="#book">Book</a>
       <a class="l nav-text" href="#how">How</a>
       <a class="l nav-text" href="#faq">FAQ</a>
@@ -56,15 +57,44 @@
         <a class="btn ghost" href="#gear">See rates</a>
       </div>
     </div>
-    <aside class="offer" id="offer-box" aria-label="Special offer">
-      <p class="offer-tag">Special Offer</p>
-      <h2 id="offer-title">Christmas Special</h2>
-      <ul id="offer-items">
-        <li><span>STIHL line trimmer</span><b data-offer-rate="stihl-fsa-110-r-line-trimmer">$20/day</b></li>
-        <li><span>Meta Quest 3S VR headset</span><b data-offer-rate="meta-quest-3s">$30/day · no bond</b></li>
-      </ul>
-      <p class="offer-note" id="offer-note">Open Christmas Day &amp; Boxing Day, 9am–5pm, in Pahiatua.</p>
-      <a class="btn" href="#book">Book the offer</a>
+    <aside class="offer" id="offer-box" aria-label="Special offer" aria-roledescription="carousel">
+      <div class="offer-slide is-active" data-slide>
+        <p class="offer-tag">Special Offer</p>
+        <h2 id="offer-title">Christmas Special</h2>
+        <ul id="offer-items">
+          <li><span>STIHL line trimmer</span><b data-offer-rate="stihl-fsa-110-r-line-trimmer">$20/day</b></li>
+          <li><span>Meta Quest 3S VR headset</span><b data-offer-rate="meta-quest-3s">$30/day · no bond</b></li>
+        </ul>
+        <p class="offer-note" id="offer-note">Open Christmas Day &amp; Boxing Day, 9am–5pm, in Pahiatua.</p>
+        <a class="btn" href="#book">Book the offer</a>
+      </div>
+      <div class="offer-slide" data-slide aria-hidden="true">
+        <p class="offer-tag">Hire Club</p>
+        <h2>Save on every hire</h2>
+        <ul>
+          <li><span>Membership</span><b>$20/month</b></li>
+          <li><span>Every hire</span><b>20% off</b></li>
+          <li><span>Monthly free day</span><b>up to $30 value</b></li>
+        </ul>
+        <p class="offer-note">For locals who hire often — the free day alone can cover your membership.</p>
+        <a class="btn" href="#offers" tabindex="-1">See Hire Club</a>
+      </div>
+      <div class="offer-slide" data-slide aria-hidden="true">
+        <p class="offer-tag">Bundle &amp; Save</p>
+        <h2>Weekend bundles</h2>
+        <ul>
+          <li><span>Mower + Trimmer Weekend</span><b>$45</b></li>
+          <li><span>Party Pack</span><b>$45/day</b></li>
+          <li><span>Garden Kit</span><b>$15/day</b></li>
+        </ul>
+        <p class="offer-note">Grab a bundle and save. Subject to availability — book ahead.</p>
+        <a class="btn" href="#bundles" tabindex="-1">See bundles</a>
+      </div>
+      <div class="offer-dots" role="tablist" aria-label="Offer slides">
+        <button type="button" class="offer-dot is-active" data-dot="0" aria-label="Show special offer"></button>
+        <button type="button" class="offer-dot" data-dot="1" aria-label="Show Hire Club"></button>
+        <button type="button" class="offer-dot" data-dot="2" aria-label="Show bundles"></button>
+      </div>
     </aside>
   </div>
 </div>
@@ -258,6 +288,87 @@
   </div>
 </section>
 
+<section id="offers" class="offers">
+  <div class="wrap">
+    <p class="eyebrow">Save more, hire smarter</p>
+    <h2>Offers &amp; Hire Club</h2>
+    <p class="sub">Deals that save you money and take the stress out of hiring — for Pahiatua, Woodville, Dannevirke and Eketahuna.</p>
+    <div class="offer-grid">
+      <article class="offer-card featured">
+        <p class="offer-card-tag">Membership</p>
+        <h3>Hire Club</h3>
+        <p class="offer-card-price"><b>$20</b><span>/month</span></p>
+        <p>20% off every hire, plus one free hire day every month worth up to $30. Hire twice a month and it pays for itself.</p>
+        <a class="book" href="#book" data-item="Hire Club Membership">Join Hire Club</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Peace of mind</p>
+        <h3>Swap Guarantee</h3>
+        <p class="offer-card-price"><b>Free</b><span>with every hire</span></p>
+        <p>If hired gear faults through no fault of yours, we will swap it or credit the lost time. No paying for gear you could not use.</p>
+        <a class="book" href="#book">Book with confidence</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Selling up</p>
+        <h3>House-Sale Pack</h3>
+        <p class="offer-card-price"><b>One pack</b><span>whole property</span></p>
+        <p>Mower, trimmer, carpet cleaner and vacuum together — get the lawns and floors photo-ready for buyers and open homes.</p>
+        <a class="book" href="#book" data-item="House-Sale Pack">Book the pack</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Get-togethers</p>
+        <h3>Party Pack</h3>
+        <p class="offer-card-price"><b>$45</b><span>/day</span></p>
+        <p>Meta Quest 3S, Bluetooth speaker and outdoor table &amp; chairs. Everything for the party, nothing to store afterwards.</p>
+        <a class="book" href="#book" data-item="Party Pack Bundle">Book Party Pack</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Weekends</p>
+        <h3>Tradie Weekend</h3>
+        <p class="offer-card-price"><b>2 days</b><span>1 day price</span></p>
+        <p>Pick up Saturday, return Sunday — pay for one day. Finish the job without watching the clock.</p>
+        <a class="book" href="#book" data-item="Tradie Weekend">Book the weekend</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Share the saving</p>
+        <h3>Referral Reward</h3>
+        <p class="offer-card-price"><b>$10 off</b><span>for both of you</span></p>
+        <p>Send a friend our way and you both get $10 off your next hire when they book. Good gear is better shared.</p>
+        <a class="book" href="#book">Refer a friend</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Garden gear</p>
+        <h3>Rainy Day Guarantee</h3>
+        <p class="offer-card-price"><b>Free</b><span>extension day</span></p>
+        <p>If rain stops your garden work, tell us the same day and keep the gear an extra day free. Weather should not cost you twice.</p>
+        <a class="book" href="#book">Book garden gear</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">New customers</p>
+        <h3>First Hire Free Delivery</h3>
+        <p class="offer-card-price"><b>Free</b><span>in Pahiatua</span></p>
+        <p>Your first hire delivered free within Pahiatua. Try us once — we will bring the gear to your door.</p>
+        <a class="book" href="#book">Book your first hire</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Birthdays</p>
+        <h3>Birthday Quest</h3>
+        <p class="offer-card-price"><b>Speaker free</b><span>with Quest hire</span></p>
+        <p>Hire the Meta Quest 3S for a birthday and the Bluetooth speaker comes free. Games, music, sorted.</p>
+        <a class="book" href="#book" data-item="Meta Quest 3S VR Headset">Book Birthday Quest</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-card-tag">Small tools</p>
+        <h3>Tool Library Shelf</h3>
+        <p class="offer-card-price"><b>$10</b><span>/month</span></p>
+        <p>Borrow small tools — rake, spade, shovel, ladder, screwdriver kit and more — whenever you need them, all month.</p>
+        <a class="book" href="#book" data-item="Tool Library Shelf">Join the shelf</a>
+      </article>
+    </div>
+    <p class="offers-terms">Offers subject to availability and fair use. One offer per hire unless we agree otherwise. Hire Club free day is one item up to $30 value per month, unused days do not roll over. Terms confirmed when you book.</p>
+  </div>
+</section>
+
 <section class="contact" id="book">
   <div class="wrap cols">
     <div>
@@ -295,6 +406,10 @@
             <option>Garden Kit Bundle</option>
             <option>Party Pack Bundle</option>
             <option>Pay Weekly Enquiry</option>
+            <option>Hire Club Membership</option>
+            <option>House-Sale Pack</option>
+            <option>Tradie Weekend</option>
+            <option>Tool Library Shelf</option>
             <option>Other (tell us below)</option>
           </select>
         </label>
