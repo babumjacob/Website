@@ -40,6 +40,16 @@ header .btn{padding:10px 14px;font-size:.98rem;box-shadow:none;min-height:44px}
 .hero h1{margin:0 0 14px;font-family:"Barlow Condensed",sans-serif;font-size:clamp(2.55rem,5.2vw,3.9rem);line-height:1.01}
 .hero p{margin:0 0 26px;max-width:58ch;color:rgba(255,255,255,.9);font-size:1.1rem}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:center}
+.offer{background:rgba(255,255,255,.08);border:1px solid rgba(242,194,48,.55);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-md)}
+.offer-tag{margin:0 0 6px;color:var(--yellow);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.92rem}
+.offer h2{margin:0 0 14px;color:#fff;font-size:1.9rem}
+.offer ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.offer li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.18)}
+.offer li span{color:rgba(255,255,255,.9)}
+.offer li b{font-family:"Barlow Condensed",sans-serif;font-size:1.28rem;color:var(--yellow);white-space:nowrap}
+.offer-note{margin:0 0 16px;color:rgba(255,255,255,.9);font-size:.98rem}
+.offer .btn{width:100%}
 .strip{background:var(--pine);color:rgba(255,255,255,.92);border-bottom:3px solid var(--yellow);font-size:.92rem}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding:12px 0}
 .strip a{color:#fff}
@@ -94,7 +104,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .sticky-bar .book2{background:var(--green);color:#fff;border:1px solid rgba(255,255,255,.4)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.card:hover,.btn:hover{transform:none!important}}
 @media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.nav-text{display:none}}
-@media (max-width:860px){.cols{grid-template-columns:1fr;gap:24px}}
+@media (max-width:860px){.cols{grid-template-columns:1fr;gap:24px}.hero-grid{grid-template-columns:1fr;gap:24px}.offer{order:-1}}
 @media (max-width:640px){
   html{scroll-padding-top:66px}.wrap{width:calc(100% - 24px)}
   header .wrap{min-height:60px;gap:8px}

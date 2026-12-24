@@ -92,6 +92,10 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
           box.innerHTML=html;
         }
       }
+      var offer=document.querySelector('[data-offer-rate="'+it.id+'"]');
+      if(offer){
+        offer.textContent=money(it.rate)+"/"+(it.unit==="day"?"day":it.unit)+((it.bond||0)===0 && it.id==="meta-quest-3s" ? " · no bond" : "");
+      }
       var sel=document.getElementById("sel");
       if(sel){
         for(var i=0;i<sel.options.length;i++){
