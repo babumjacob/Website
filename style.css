@@ -59,6 +59,14 @@ h2{margin:0 0 8px;font-family:"Barlow Condensed",sans-serif;font-size:clamp(2rem
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .filters button{background:var(--surface);color:var(--pine);border:1px solid var(--border);border-radius:999px;padding:10px 16px;min-height:44px;font-family:"Barlow",sans-serif;font-weight:600;font-size:.92rem;cursor:pointer}
 .filters button:hover,.filters button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.availability-note{display:flex;align-items:center;gap:8px;margin:-12px 0 20px;color:var(--muted);font-size:.9rem}
+.availability-note[hidden]{display:none}
+.availability-note strong{color:var(--pine)}
+.availability-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#2e7d32;box-shadow:0 0 0 3px rgba(46,125,50,.16)}
+.availability-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:5px 11px;border-radius:999px;font-size:.84rem;font-weight:700;line-height:1.25}
+.availability-badge::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:currentColor}
+.availability-badge.is-available{background:#e6f4ea;color:#1e6b2e;border:1px solid #b7dec0}
+.availability-badge.is-upcoming{background:#fdf3d7;color:#7a5200;border:1px solid #f0d48a}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:22px}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--border-strong)}

@@ -235,3 +235,188 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
   document.addEventListener("visibilitychange",function(){ document.hidden?stop():start(); });
   show(0); start();
 })();
+
+// Live availability badges from the Complete Hire app. If the feed is
+// unavailable for any reason, the page simply shows no badges or note.
+(function(){
+  var ENDPOINT="https://completehire.hirepahiatua.workers.dev/availability.json";
+  var ALIASES={
+    "bissell-proheat-2x-revolution-carpet-cleaner":["carpet cleaner"],
+    "stihl-rma-448-3-pv-lawn-mower":["mower","lawn mower"],
+    "stihl-fsa-110-r-line-trimmer":["weed eater","line trimmer","trimmer"],
+    "garden-hose-reel":["kiwi garden hose reel cart set","hose reel cart set","hose reel"],
+    "snapper-18v-cordless-chainsaw":["chainsaw"],
+    "meta-quest-3s":["meta quest 3s","meta quest","quest"],
+    "bissell-powerforce-helix-vacuum":["bissell upright vacuum","upright vacuum","vacuum"],
+    "over-ear-headphones":["headphones"],
+    "mako-36v-cordless-screwdriver-kit":["screwdriver"],
+    "mi-portable-bluetooth-speaker":["mi bluetooth speaker","bluetooth speaker","speaker"],
+    "step-ladder-3-step":["3 step ladder","step ladder","ladder"],
+    "outdoor-table-and-2-chairs":["outdoor table and 2 chairs","outdoor table","table and chairs"],
+    "petrol-can-with-spout":["petrol can"],
+    "garden-rake":["garden rake","rake"],
+    "drain-spade":["drain spade","spade"],
+    "yellow-square-mouth-shovel":["shovels","shovel"]
+  };
+
+  function normalize(value){
+    return String(value||"")
+      .toLowerCase()
+      .replace(/&/g," and ")
+      .replace(/[^a-z0-9]+/g," ")
+      .trim()
+      .replace(/\s+/g," ");
+  }
+
+  function entriesFrom(data){
+    var list=null;
+    if(Array.isArray(data)) list=data;
+    else if(data&&typeof data==="object"){
+      ["items","equipment","availability","data","results"].some(function(key){
+        if(Array.isArray(data[key])){ list=data[key]; return true; }
+        return false;
+      });
+      if(!list){
+        list=Object.keys(data).map(function(name){
+          var value=data[name];
+          if(value&&typeof value==="object"&&!Array.isArray(value)){
+            var entry={}; Object.keys(value).forEach(function(k){entry[k]=value[k];});
+            if(!entry.name) entry.name=name;
+            return entry;
+          }
+          return {name:name,available:value};
+        });
+      }
+    }
+    return (list||[]).map(function(entry){
+      if(typeof entry==="string") return {name:entry,available:true};
+      return entry&&typeof entry==="object"?entry:null;
+    }).filter(function(entry){
+      return entry&&normalize(entry.name||entry.item||entry.equipment||entry.title);
+    });
+  }
+
+  function entryName(entry){
+    return normalize(entry.name||entry.item||entry.equipment||entry.title);
+  }
+
+  function matchScore(card,entry){
+    var name=entryName(entry);
+    if(!name) return 0;
+    var heading=card.querySelector("h3");
+    var candidates=[heading?heading.textContent:"",card.id.replace(/-/g," ")]
+      .concat(ALIASES[card.id]||[])
+      .map(normalize)
+      .filter(Boolean);
+    var best=0;
+    candidates.forEach(function(candidate){
+      if(candidate===name) best=Math.max(best,100);
+      else if(candidate.indexOf(name)>=0||name.indexOf(candidate)>=0){
+        // Prefer longer, more specific fuzzy-contains matches.
+        best=Math.max(best,60+Math.round(30*Math.min(candidate.length,name.length)/Math.max(candidate.length,name.length)));
+      }
+    });
+    return best;
+  }
+
+  function nzToday(){
+    var parts=new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var o={}; parts.forEach(function(p){o[p.type]=p.value;});
+    return o.year+"-"+o.month+"-"+o.day;
+  }
+
+  function dateKey(value){
+    if(!value) return "";
+    var text=String(value).trim();
+    var match=text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(match) return match[1]+"-"+match[2]+"-"+match[3];
+    var parsed=new Date(text);
+    if(isNaN(parsed.getTime())) return "";
+    var parts=new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(parsed);
+    var o={}; parts.forEach(function(p){o[p.type]=p.value;});
+    return o.year+"-"+o.month+"-"+o.day;
+  }
+
+  function formatDate(key){
+    var bits=key.split("-").map(Number);
+    var date=new Date(Date.UTC(bits[0],bits[1]-1,bits[2]));
+    var options={timeZone:"Pacific/Auckland",weekday:"short",day:"numeric",month:"short"};
+    if(bits[0]!==Number(nzToday().slice(0,4))) options.year="numeric";
+    return new Intl.DateTimeFormat("en-NZ",options).format(date);
+  }
+
+  function badgeFor(entry){
+    var rawDate=entry.availableFrom||entry.available_from||entry.nextAvailable||entry.next_available||
+      entry.returnDate||entry.return_date||entry.dueBack||entry.due_back||entry.from||entry.date;
+    var key=dateKey(rawDate);
+    var today=nzToday();
+    var status=normalize(entry.status||entry.state||"");
+    var flag=entry.available;
+    if(flag===undefined) flag=entry.isAvailable;
+    if(flag===undefined) flag=entry.inStock;
+    var available=flag===true||flag==="true"||status==="available"||status==="in stock"||status==="ready";
+    var unavailable=flag===false||flag==="false"||status==="unavailable"||status==="out"||
+      status==="hired"||status==="booked"||status==="on hire";
+
+    if(key&&key>today) return {text:"Available from "+formatDate(key),className:"is-upcoming"};
+    if(available||key===today||(key&&key<today&&!unavailable)){
+      return {text:"Available today",className:"is-available"};
+    }
+    if(unavailable) return {text:"Currently unavailable",className:"is-upcoming"};
+    if(typeof flag==="string"&&dateKey(flag)>today){
+      return {text:"Available from "+formatDate(dateKey(flag)),className:"is-upcoming"};
+    }
+    return null;
+  }
+
+  function render(data){
+    var cards=[].slice.call(document.querySelectorAll("#grid .card"));
+    var entries=entriesFrom(data);
+    var pairs=[];
+    cards.forEach(function(card,cardIndex){
+      entries.forEach(function(entry,entryIndex){
+        var score=matchScore(card,entry);
+        if(score>=60) pairs.push({card:card,cardIndex:cardIndex,entry:entry,entryIndex:entryIndex,score:score});
+      });
+    });
+    pairs.sort(function(a,b){return b.score-a.score;});
+
+    var usedCards={},usedEntries={},shown=0;
+    pairs.forEach(function(pair){
+      if(usedCards[pair.cardIndex]||usedEntries[pair.entryIndex]) return;
+      var badge=badgeFor(pair.entry);
+      if(!badge) return;
+      usedCards[pair.cardIndex]=true;
+      usedEntries[pair.entryIndex]=true;
+      var old=pair.card.querySelector(".availability-badge");
+      if(old) old.remove();
+      var el=document.createElement("p");
+      el.className="availability-badge "+badge.className;
+      el.textContent=badge.text;
+      var body=pair.card.querySelector(".body");
+      var heading=pair.card.querySelector("h3");
+      if(body&&heading&&heading.parentNode===body) body.insertBefore(el,heading.nextSibling);
+      else if(body) body.insertBefore(el,body.firstChild);
+      else pair.card.appendChild(el);
+      shown++;
+    });
+
+    var note=document.getElementById("availability-note");
+    if(note&&shown>0) note.hidden=false;
+    return shown;
+  }
+
+  window.CompleteHireAvailability={normalize:normalize,entriesFrom:entriesFrom,badgeFor:badgeFor,render:render};
+
+  if(!window.fetch) return;
+  var controller=window.AbortController?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort();},6000):null;
+  fetch(ENDPOINT,{cache:"no-cache",mode:"cors",credentials:"omit",signal:controller?controller.signal:undefined})
+    .then(function(response){
+      if(timer) clearTimeout(timer);
+      if(!response.ok) throw new Error(response.status);
+      return response.json();
+    })
+    .then(render)
+    .catch(function(){ /* No badges or note if live availability is unavailable. */ });
+})();
