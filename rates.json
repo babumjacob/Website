@@ -1,0 +1,207 @@
+{
+  "business": "Complete Hire LTC Limited",
+  "currency": "NZD",
+  "gst": "Not GST registered - no GST charged",
+  "note": "Single source of truth for hire rates. Edit this file to change rates; website display and Complete Hire app Fleet sync from it. Bond 0 means no bond. Historical invoices keep their saved rate.",
+  "items": [
+    {
+      "id": "bissell-proheat-2x-revolution-carpet-cleaner",
+      "name": "Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",
+      "aliases": [
+        "Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",
+        "carpet cleaner"
+      ],
+      "rate": 30,
+      "unit": "6 hours",
+      "bond": 65,
+      "cost": 646
+    },
+    {
+      "id": "stihl-rma-448-3-pv-lawn-mower",
+      "name": "STIHL RMA 448.3 PV Lawn Mower",
+      "aliases": [
+        "Mower",
+        "lawn mower"
+      ],
+      "rate": 30,
+      "unit": "day",
+      "bond": 0,
+      "cost": 1000
+    },
+    {
+      "id": "stihl-fsa-110-r-line-trimmer",
+      "name": "STIHL FSA 110 R Battery Line Trimmer",
+      "aliases": [
+        "Weed eater",
+        "line trimmer",
+        "trimmer"
+      ],
+      "rate": 20,
+      "unit": "day",
+      "bond": 54,
+      "cost": 540.01
+    },
+    {
+      "id": "garden-hose-reel",
+      "name": "Garden Hose Reel",
+      "aliases": [
+        "Kiwi Garden Hose reel cart set",
+        "hose reel cart set",
+        "hose reel"
+      ],
+      "rate": 10,
+      "unit": "day",
+      "bond": 40,
+      "cost": 59.99
+    },
+    {
+      "id": "snapper-18v-cordless-chainsaw",
+      "name": "Snapper 18V Cordless Chainsaw",
+      "aliases": [
+        "chainsaw"
+      ],
+      "rate": 20,
+      "unit": "day",
+      "bond": 0,
+      "cost": 100,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "meta-quest-3s",
+      "name": "Meta Quest 3S VR Headset",
+      "aliases": [
+        "Meta Quest 3 S",
+        "Meta Quest 3S",
+        "Quest"
+      ],
+      "rate": 30,
+      "unit": "day",
+      "bond": 0,
+      "cost": 683.9
+    },
+    {
+      "id": "bissell-powerforce-helix-vacuum",
+      "name": "Bissell PowerForce Helix Vacuum",
+      "aliases": [
+        "BISSEL POWER FORCE HELIX UPRIGHT VACCUM",
+        "Bissell upright vacuum",
+        "vacuum"
+      ],
+      "rate": 15,
+      "unit": "day",
+      "bond": 50,
+      "cost": 179.99
+    },
+    {
+      "id": "over-ear-headphones",
+      "name": "Over-Ear Headphones",
+      "aliases": [
+        "headphones"
+      ],
+      "rate": 20,
+      "unit": "day",
+      "bond": 0,
+      "cost": 0
+    },
+    {
+      "id": "mako-36v-cordless-screwdriver-kit",
+      "name": "Mako 3.6V Cordless Screwdriver Kit",
+      "aliases": [
+        "screwdriver"
+      ],
+      "rate": 5,
+      "unit": "day",
+      "bond": 0,
+      "cost": 20,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "mi-portable-bluetooth-speaker",
+      "name": "Mi Portable Bluetooth Speaker",
+      "aliases": [
+        "MI Bluetooth speaker",
+        "speaker"
+      ],
+      "rate": 10,
+      "unit": "day",
+      "bond": 0,
+      "cost": 50,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "step-ladder-3-step",
+      "name": "Step Ladder (3 step)",
+      "aliases": [
+        "3-step ladder",
+        "ladder"
+      ],
+      "rate": 5,
+      "unit": "day",
+      "bond": 0,
+      "cost": 20,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "outdoor-table-and-2-chairs",
+      "name": "Outdoor Table and 2 Chairs",
+      "aliases": [
+        "outdoor table & 2 chairs",
+        "table and chairs"
+      ],
+      "rate": 10,
+      "unit": "day",
+      "bond": 0,
+      "cost": 50,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "petrol-can-with-spout",
+      "name": "Petrol Can with Spout",
+      "aliases": [
+        "petrol can"
+      ],
+      "rate": 2,
+      "unit": "day",
+      "bond": 0,
+      "cost": 10,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "garden-rake",
+      "name": "Garden Rake",
+      "aliases": [
+        "rake"
+      ],
+      "rate": 4,
+      "unit": "day",
+      "bond": 0,
+      "cost": 10,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "drain-spade",
+      "name": "Drain Spade",
+      "aliases": [
+        "spade"
+      ],
+      "rate": 3,
+      "unit": "day",
+      "bond": 0,
+      "cost": 10,
+      "acqDate": "2026-12-03"
+    },
+    {
+      "id": "yellow-square-mouth-shovel",
+      "name": "Yellow Square Mouth Shovel",
+      "aliases": [
+        "shovels",
+        "shovel"
+      ],
+      "rate": 3,
+      "unit": "day",
+      "bond": 0,
+      "cost": 10,
+      "acqDate": "2026-12-03"
+    }
+  ]
+}

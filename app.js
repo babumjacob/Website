@@ -76,3 +76,33 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
     if (bookBtn) bookBtn.click();
   });
 });
+
+// Rates single source of truth: /rates.json (static HTML is the offline fallback).
+(function(){
+  function unitLabel(u){ return u==="day" ? "Full day" : u; }
+  function money(v){ return "$" + (Number(v)%1===0 ? String(Number(v)) : Number(v).toFixed(2)); }
+  fetch("rates.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(data){
+    (data.items||[]).forEach(function(it){
+      var card=document.getElementById(it.id);
+      if(card){
+        var box=card.querySelector(".rates");
+        if(box){
+          var html="<span><small>"+unitLabel(it.unit)+"</small><b>"+money(it.rate)+"</b></span>";
+          if(it.id==="meta-quest-3s") html+="<span><small>Bond</small><b>"+money(it.bond||0)+"</b></span>";
+          box.innerHTML=html;
+        }
+      }
+      var sel=document.getElementById("sel");
+      if(sel){
+        for(var i=0;i<sel.options.length;i++){
+          var t=sel.options[i].text;
+          if(t===it.name || t.indexOf(it.name+" (")===0){
+            var suffix=" ("+money(it.rate)+" / "+(it.unit==="day"?"day":it.unit)+((it.bond||0)>0 && it.id==="meta-quest-3s" ? ", "+money(it.bond)+" bond" : (it.id==="meta-quest-3s" ? ", no bond" : ""))+")";
+            // Only rewrite options that already carry a price (book page); index select has plain names.
+            if(t.indexOf("($")>=0) sel.options[i].text=it.name+suffix;
+          }
+        }
+      }
+    });
+  }).catch(function(){ /* keep static fallback rates */ });
+})();

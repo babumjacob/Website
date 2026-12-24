@@ -175,13 +175,13 @@
         <label>Equipment
           <select name="equipment" id="sel" required>
             <option value="" disabled selected>Choose equipment</option>
-            <option>Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner ($30 / 6 hrs)</option>
+            <option>Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner ($30 / 6 hours)</option>
             <option>STIHL RMA 448.3 PV Lawn Mower ($30 / day)</option>
             <option>STIHL FSA 110 R Battery Line Trimmer ($20 / day)</option>
             <option>Snapper 18V Cordless Chainsaw ($20 / day)</option>
             <option>Outdoor Table and 2 Chairs ($10 / day)</option>
             <option>Garden Hose Reel ($10 / day)</option>
-            <option>Meta Quest 3S VR Headset ($30 / day, $100 bond)</option>
+            <option>Meta Quest 3S VR Headset ($30 / day, no bond)</option>
             <option>Bissell PowerForce Helix Vacuum ($15 / day)</option>
             <option>Over-Ear Headphones ($20 / day)</option>
             <option>Mako 3.6V Cordless Screwdriver Kit ($5 / day)</option>
@@ -230,6 +230,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (match) select.value = match.value;
   }
 });
+</script>
+
+<script>
+// Rates single source of truth: /rates.json (static options are the offline fallback).
+(function(){
+  function money(v){ return "$" + (Number(v)%1===0 ? String(Number(v)) : Number(v).toFixed(2)); }
+  fetch("../rates.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(data){
+    var sel=document.getElementById("sel"); if(!sel) return;
+    (data.items||[]).forEach(function(it){
+      for(var i=0;i<sel.options.length;i++){
+        var t=sel.options[i].text;
+        if(t.indexOf(it.name+" (")===0){
+          sel.options[i].text=it.name+" ("+money(it.rate)+" / "+(it.unit==="day"?"day":it.unit)+(it.id==="meta-quest-3s" ? ((it.bond||0)>0 ? ", "+money(it.bond)+" bond" : ", no bond") : "")+")";
+        }
+      }
+    });
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
