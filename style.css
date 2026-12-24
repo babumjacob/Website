@@ -117,3 +117,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .info{padding:18px}
   .sticky-bar{display:flex}body{padding-bottom:68px}
 }
+.bundle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:22px}
+.bundle-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--yellow);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.bundle-card h3{margin:0 0 8px;font-family:"Barlow Condensed",sans-serif;font-size:1.45rem;color:var(--pine)}
+.bundle-card p{margin:0 0 14px;color:var(--muted)}
+.bundle-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bundle-price b{font-family:"Barlow Condensed",sans-serif;font-size:2rem;color:var(--green)}
+.bundle-price span{color:var(--muted);font-size:.9rem}
+.bundle-card .book{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:var(--pine);border:1px solid var(--yellow);border-radius:999px;padding:9px 16px;min-height:44px;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700}
+.bundle-card .book:hover{background:var(--yellow-hover)}
+.bundle-card .book::after{content:"→"}
+.payweekly{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-md)}
+.payweekly h3{margin:0 0 8px;font-family:"Barlow Condensed",sans-serif;font-size:1.8rem;color:var(--yellow)}
+.payweekly p{margin:0 0 16px;color:rgba(255,255,255,.92);max-width:62ch}
+.delivery-note{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
+@media (max-width:640px){.bundle-grid{grid-template-columns:1fr}.payweekly{padding:20px}.payweekly .btn{width:100%}}
