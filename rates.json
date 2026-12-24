@@ -13,8 +13,7 @@
       ],
       "rate": 30,
       "unit": "6 hours",
-      "bond": 65,
-      "cost": 646
+      "bond": 65
     },
     {
       "id": "stihl-rma-448-3-pv-lawn-mower",
@@ -25,8 +24,7 @@
       ],
       "rate": 30,
       "unit": "day",
-      "bond": 0,
-      "cost": 1000
+      "bond": 0
     },
     {
       "id": "stihl-fsa-110-r-line-trimmer",
@@ -38,8 +36,7 @@
       ],
       "rate": 20,
       "unit": "day",
-      "bond": 54,
-      "cost": 540.01
+      "bond": 54
     },
     {
       "id": "garden-hose-reel",
@@ -51,8 +48,7 @@
       ],
       "rate": 10,
       "unit": "day",
-      "bond": 40,
-      "cost": 59.99
+      "bond": 40
     },
     {
       "id": "snapper-18v-cordless-chainsaw",
@@ -63,7 +59,6 @@
       "rate": 20,
       "unit": "day",
       "bond": 0,
-      "cost": 100,
       "acqDate": "2026-12-03"
     },
     {
@@ -76,8 +71,7 @@
       ],
       "rate": 30,
       "unit": "day",
-      "bond": 0,
-      "cost": 683.9
+      "bond": 0
     },
     {
       "id": "bissell-powerforce-helix-vacuum",
@@ -89,8 +83,7 @@
       ],
       "rate": 15,
       "unit": "day",
-      "bond": 50,
-      "cost": 179.99
+      "bond": 50
     },
     {
       "id": "over-ear-headphones",
@@ -100,8 +93,7 @@
       ],
       "rate": 20,
       "unit": "day",
-      "bond": 0,
-      "cost": 0
+      "bond": 0
     },
     {
       "id": "mako-36v-cordless-screwdriver-kit",
@@ -112,7 +104,6 @@
       "rate": 5,
       "unit": "day",
       "bond": 0,
-      "cost": 20,
       "acqDate": "2026-12-03"
     },
     {
@@ -125,7 +116,6 @@
       "rate": 10,
       "unit": "day",
       "bond": 0,
-      "cost": 50,
       "acqDate": "2026-12-03"
     },
     {
@@ -138,7 +128,6 @@
       "rate": 5,
       "unit": "day",
       "bond": 0,
-      "cost": 20,
       "acqDate": "2026-12-03"
     },
     {
@@ -151,7 +140,6 @@
       "rate": 10,
       "unit": "day",
       "bond": 0,
-      "cost": 50,
       "acqDate": "2026-12-03"
     },
     {
@@ -163,7 +151,6 @@
       "rate": 2,
       "unit": "day",
       "bond": 0,
-      "cost": 10,
       "acqDate": "2026-12-03"
     },
     {
@@ -175,7 +162,6 @@
       "rate": 4,
       "unit": "day",
       "bond": 0,
-      "cost": 10,
       "acqDate": "2026-12-03"
     },
     {
@@ -187,7 +173,6 @@
       "rate": 3,
       "unit": "day",
       "bond": 0,
-      "cost": 10,
       "acqDate": "2026-12-03"
     },
     {
@@ -200,7 +185,6 @@
       "rate": 3,
       "unit": "day",
       "bond": 0,
-      "cost": 10,
       "acqDate": "2026-12-03"
     }
   ]
