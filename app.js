@@ -116,17 +116,17 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
 // are featured -- no invented prices or discounts.
 (function(){
   var FALLBACK={
-    "stihl-fsa-110-r-line-trimmer":{name:"STIHL FSA 110 R Battery Line Trimmer",rate:20,unit:"day",bond:54},
+    "stihl-fsa-110-r-line-trimmer":{name:"STIHL FSA 110 R Battery Line Trimmer",rate:35,unit:"day",bond:54},
     "meta-quest-3s":{name:"Meta Quest 3S VR Headset",rate:30,unit:"day",bond:0},
-    "stihl-rma-448-3-pv-lawn-mower":{name:"STIHL RMA 448.3 PV Lawn Mower",rate:30,unit:"day",bond:0},
+    "stihl-rma-448-3-pv-lawn-mower":{name:"STIHL RMA 448.3 PV Lawn Mower",rate:45,unit:"day",bond:0},
     "mi-portable-bluetooth-speaker":{name:"Mi Portable Bluetooth Speaker",rate:10,unit:"day",bond:0},
     "outdoor-table-and-2-chairs":{name:"Outdoor Table and 2 Chairs",rate:10,unit:"day",bond:0},
     "over-ear-headphones":{name:"Over-Ear Headphones",rate:20,unit:"day",bond:0},
-    "bissell-proheat-2x-revolution-carpet-cleaner":{name:"Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",rate:30,unit:"6 hours",bond:65},
+    "bissell-proheat-2x-revolution-carpet-cleaner":{name:"Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",rate:40,unit:"6 hours",bond:65},
     "bissell-powerforce-helix-vacuum":{name:"Bissell PowerForce Helix Vacuum",rate:15,unit:"day",bond:50},
     "garden-hose-reel":{name:"Garden Hose Reel",rate:10,unit:"day",bond:40},
     "garden-rake":{name:"Garden Rake",rate:4,unit:"day",bond:0},
-    "snapper-18v-cordless-chainsaw":{name:"Snapper 18V Cordless Chainsaw",rate:20,unit:"day",bond:0}
+    "snapper-18v-cordless-chainsaw":{name:"Snapper 18V Cordless Chainsaw",rate:35,unit:"day",bond:0}
   };
   var MATARIKI={2026:"07-10",2027:"06-25",2028:"07-14",2029:"07-06",2030:"06-21"};
   function nthWeekday(year,month,weekday,n){ // month 1-12, weekday 0=Sun
