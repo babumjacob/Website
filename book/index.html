@@ -196,8 +196,9 @@
         </label>
         <div class="row2">
           <label>Pick-up date<input type="date" name="pickup_date" id="d1" required></label>
-          <label>Return date<input type="date" name="return_date" id="d2"></label>
+          <label>Pick-up time<input type="time" name="pickup_time" id="t1" min="09:00" max="17:00" step="1800" required></label>
         </div>
+        <label>Return date<input type="date" name="return_date" id="d2"></label>
         <label>Message<textarea name="message" rows="3" maxlength="1500" placeholder="Any notes or questions..."></textarea></label>
         <label class="agree">
           <input type="checkbox" name="agreed_to_hire_terms" value="Yes" required>
