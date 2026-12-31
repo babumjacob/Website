@@ -26,7 +26,7 @@
     show("all");
   }
 
-  var aliases={"mower + trimmer weekend bundle":"mower + trimmer day","weekly hire 7 for 5":"stihl rma 448.3 pv lawn mower","birthday quest":"meta quest 3s vr headset"};
+  var aliases={"mower + trimmer weekend bundle":"mower + trimmer day","birthday quest":"meta quest 3s vr headset"};
   [].forEach.call(document.querySelectorAll("a.book, a.btn[data-item]"),function(a){
     a.addEventListener("click",function(){
       if(!a.dataset.item) return;
@@ -82,7 +82,6 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
         var box=card.querySelector(".rates");
         if(box){
           var html="<span><small>"+unitLabel(it.unit)+"</small><b>"+money(it.rate)+"</b></span>";
-          if(it.unit==="day") html+="<span><small>7 days</small><b>"+money(it.rate*5)+"</b></span>";
           box.innerHTML=html;
         }
       }
