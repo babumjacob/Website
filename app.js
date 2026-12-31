@@ -89,20 +89,19 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
         if(box){
           var html="<span><small>"+unitLabel(it.unit)+"</small><b>"+money(it.rate)+"</b></span>";
           if(it.unit==="day") html+="<span><small>7 days</small><b>"+money(it.rate*5)+"</b></span>";
-          if(it.id==="meta-quest-3s") html+="<span><small>Bond</small><b>"+money(it.bond||0)+"</b></span>";
           box.innerHTML=html;
         }
       }
       var offer=document.querySelector('[data-offer-rate="'+it.id+'"]');
       if(offer){
-        offer.textContent=money(it.rate)+"/"+(it.unit==="day"?"day":it.unit)+((it.bond||0)===0 && it.id==="meta-quest-3s" ? " · no bond" : "");
+        offer.textContent=money(it.rate)+"/"+(it.unit==="day"?"day":it.unit)+"";
       }
       var sel=document.getElementById("sel");
       if(sel){
         for(var i=0;i<sel.options.length;i++){
           var t=sel.options[i].text;
           if(t===it.name || t.indexOf(it.name+" (")===0){
-            var suffix=" ("+money(it.rate)+" / "+(it.unit==="day"?"day":it.unit)+((it.bond||0)>0 && it.id==="meta-quest-3s" ? ", "+money(it.bond)+" bond" : (it.id==="meta-quest-3s" ? ", no bond" : ""))+")";
+            var suffix=" ("+money(it.rate)+" / "+(it.unit==="day"?"day":it.unit)+""+")";
             // Only rewrite options that already carry a price (book page); index select has plain names.
             if(t.indexOf("($")>=0) sel.options[i].text=it.name+suffix;
           }
@@ -117,15 +116,15 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
 // are featured -- no invented prices or discounts.
 (function(){
   var FALLBACK={
-    "stihl-fsa-110-r-line-trimmer":{name:"STIHL FSA 110 R Battery Line Trimmer",rate:35,unit:"day",bond:54},
+    "stihl-fsa-110-r-line-trimmer":{name:"STIHL FSA 110 R Battery Line Trimmer",rate:35,unit:"day",bond:0},
     "meta-quest-3s":{name:"Meta Quest 3S VR Headset",rate:30,unit:"day",bond:0},
     "stihl-rma-448-3-pv-lawn-mower":{name:"STIHL RMA 448.3 PV Lawn Mower",rate:45,unit:"day",bond:0},
     "mi-portable-bluetooth-speaker":{name:"Mi Portable Bluetooth Speaker",rate:10,unit:"day",bond:0},
     "outdoor-table-and-2-chairs":{name:"Outdoor Table and 2 Chairs",rate:10,unit:"day",bond:0},
     "over-ear-headphones":{name:"Over-Ear Headphones",rate:20,unit:"day",bond:0},
-    "bissell-proheat-2x-revolution-carpet-cleaner":{name:"Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",rate:35,unit:"6 hours",bond:65},
-    "bissell-powerforce-helix-vacuum":{name:"Bissell PowerForce Helix Vacuum",rate:15,unit:"day",bond:50},
-    "garden-hose-reel":{name:"Garden Hose Reel",rate:10,unit:"day",bond:40},
+    "bissell-proheat-2x-revolution-carpet-cleaner":{name:"Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",rate:35,unit:"6 hours",bond:0},
+    "bissell-powerforce-helix-vacuum":{name:"Bissell PowerForce Helix Vacuum",rate:15,unit:"day",bond:0},
+    "garden-hose-reel":{name:"Garden Hose Reel",rate:10,unit:"day",bond:0},
     "garden-rake":{name:"Garden Rake",rate:4,unit:"day",bond:0},
     "snapper-18v-cordless-chainsaw":{name:"Snapper 18V Cordless Chainsaw",rate:35,unit:"day",bond:0}
   };
@@ -188,7 +187,7 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
       var li=document.createElement("li");
       var name=document.createElement("span"); name.textContent=it.name;
       var price=document.createElement("b");
-      price.textContent=money(it.rate)+"/"+(it.unit==="day"?"day":it.unit)+((it.bond||0)===0&&id==="meta-quest-3s"?" · no bond":"");
+      price.textContent=money(it.rate)+"/"+(it.unit==="day"?"day":it.unit)+"";
       li.appendChild(name); li.appendChild(price); ul.appendChild(li);
     });
   }

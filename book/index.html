@@ -160,7 +160,7 @@
       <h1>Book equipment</h1>
       <p class="sub">1 Edward Street, Pahiatua &bull; Open every day 9am to 5pm &bull; <a href="sms:+64224155161" style="color:inherit;font-weight:600">Message us</a></p>
 
-      <p class="sub">Weekly hire: 7 days for the price of 5 on full-day items (carpet cleaner excluded). Choose your pick-up and return dates — we confirm the weekly total when we reply.</p>
+      <p class="sub">Weekly hire: 7 days for the price of 5 on full-day items (carpet cleaner excluded). No bond on any item. Choose your pick-up and return dates — we confirm the weekly total when we reply.</p>
       <form action="https://formsubmit.co/f71697b616c2d79c750c06c076fe88ca" method="POST">
         <input type="hidden" name="_subject" value="New hire enquiry from completehire.co.nz/book.html">
         <input type="hidden" name="_captcha" value="false">
@@ -182,7 +182,7 @@
             <option>Snapper 18V Cordless Chainsaw ($35 / day, $175 / 7 days)</option>
             <option>Outdoor Table and 2 Chairs ($10 / day, $50 / 7 days)</option>
             <option>Garden Hose Reel ($10 / day, $50 / 7 days)</option>
-            <option>Meta Quest 3S VR Headset ($30 / day, $150 / 7 days, no bond)</option>
+            <option>Meta Quest 3S VR Headset ($30 / day, $150 / 7 days)</option>
             <option>Bissell PowerForce Helix Vacuum ($15 / day, $75 / 7 days)</option>
             <option>Over-Ear Headphones ($20 / day, $100 / 7 days)</option>
             <option>Mako 3.6V Cordless Screwdriver Kit ($5 / day, $25 / 7 days)</option>
@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
       for(var i=0;i<sel.options.length;i++){
         var t=sel.options[i].text;
         if(t.indexOf(it.name+" (")===0){
-          sel.options[i].text=it.name+" ("+money(it.rate)+" / "+(it.unit==="day"?"day, "+money(it.rate*5)+" / 7 days":it.unit)+(it.id==="meta-quest-3s" ? ((it.bond||0)>0 ? ", "+money(it.bond)+" bond" : ", no bond") : "")+")";
+          sel.options[i].text=it.name+" ("+money(it.rate)+" / "+(it.unit==="day"?"day, "+money(it.rate*5)+" / 7 days":it.unit)+")";
         }
       }
     });

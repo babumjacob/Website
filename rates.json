@@ -2,7 +2,7 @@
   "business": "Complete Hire LTC Limited",
   "currency": "NZD",
   "gst": "Not GST registered - no GST charged",
-  "note": "Single source of truth for hire rates. Edit this file to change rates; website display and Complete Hire app Fleet sync from it. Bond 0 means no bond. Historical invoices keep their saved rate.",
+  "note": "Single source of truth for hire rates. Edit this file to change rates; website display and Complete Hire app Fleet sync from it. No bond on any item (bond 0). Historical invoices keep their saved rate.",
   "items": [
     {
       "id": "bissell-proheat-2x-revolution-carpet-cleaner",
@@ -13,7 +13,7 @@
       ],
       "rate": 35,
       "unit": "6 hours",
-      "bond": 65
+      "bond": 0
     },
     {
       "id": "stihl-rma-448-3-pv-lawn-mower",
@@ -36,7 +36,7 @@
       ],
       "rate": 35,
       "unit": "day",
-      "bond": 54
+      "bond": 0
     },
     {
       "id": "garden-hose-reel",
@@ -48,7 +48,7 @@
       ],
       "rate": 10,
       "unit": "day",
-      "bond": 40
+      "bond": 0
     },
     {
       "id": "snapper-18v-cordless-chainsaw",
@@ -83,7 +83,7 @@
       ],
       "rate": 15,
       "unit": "day",
-      "bond": 50
+      "bond": 0
     },
     {
       "id": "over-ear-headphones",
