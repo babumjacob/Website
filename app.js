@@ -1,16 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const params = new URLSearchParams(window.location.search);
-  const item = params.get("item");
-  const select = document.getElementById("sel");
-  if (item && select) {
-    const match = Array.from(select.options).find(
-      (opt) => opt.textContent.trim().toLowerCase() === item.trim().toLowerCase()
-    );
-    if (match) {
-      select.value = match.value;
-    }
-  }
-});
+// ?item= pre-tick is handled by the multi-item booking script in index.html.
 
 (function(){
   var labels={garden:"Garden and outdoor",party:"Party and music",home:"Home and indoor"};
@@ -38,13 +26,19 @@ document.addEventListener("DOMContentLoaded", () => {
     show("all");
   }
 
-  var sel=document.getElementById("sel");
-  [].forEach.call(document.querySelectorAll("a.book"),function(a){
+  var aliases={"mower + trimmer weekend bundle":"mower + trimmer day","weekly hire 7 for 5":"stihl rma 448.3 pv lawn mower","birthday quest":"meta quest 3s vr headset"};
+  [].forEach.call(document.querySelectorAll("a.book, a.btn[data-item]"),function(a){
     a.addEventListener("click",function(){
-      if(!sel || !a.dataset.item) return;
-      var n=a.dataset.item.replace(/&amp;/g,"&");
-      for(var i=0;i<sel.options.length;i++){
-        if(sel.options[i].text===n){sel.selectedIndex=i;break;}
+      if(!a.dataset.item) return;
+      var n=a.dataset.item.replace(/&amp;/g,"&").trim().toLowerCase();
+      n=aliases[n]||n;
+      var boxes=document.querySelectorAll('input[name="equipment_items"]');
+      for(var i=0;i<boxes.length;i++){
+        if(boxes[i].dataset.name.trim().toLowerCase()===n){
+          boxes[i].checked=true;
+          boxes[i].dispatchEvent(new Event("change",{bubbles:true}));
+          break;
+        }
       }
     });
   });
@@ -95,17 +89,6 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
       var offer=document.querySelector('[data-offer-rate="'+it.id+'"]');
       if(offer){
         offer.textContent=money(it.rate)+"/"+(it.unit==="day"?"day":it.unit)+"";
-      }
-      var sel=document.getElementById("sel");
-      if(sel){
-        for(var i=0;i<sel.options.length;i++){
-          var t=sel.options[i].text;
-          if(t===it.name || t.indexOf(it.name+" (")===0){
-            var suffix=" ("+money(it.rate)+" / "+(it.unit==="day"?"day":it.unit)+""+")";
-            // Only rewrite options that already carry a price (book page); index select has plain names.
-            if(t.indexOf("($")>=0) sel.options[i].text=it.name+suffix;
-          }
-        }
       }
     });
   }).catch(function(){ /* keep static fallback rates */ });

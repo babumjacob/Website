@@ -139,6 +139,19 @@
   }
   .meta a { color: var(--green); font-weight: 600; text-decoration: none; }
   .hide { display: none; }
+
+.equip-fieldset{border:1px solid #c3cdc4;border-radius:10px;padding:12px;margin:0;display:grid;gap:10px}
+.equip-fieldset legend{font-weight:700;padding:0 6px}
+.equip-list{display:grid;gap:8px;max-height:420px;overflow:auto;padding-right:4px}
+.equip-item{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #dde5dd;border-radius:8px;padding:9px 11px;background:#fff}
+.equip-check{display:flex;align-items:flex-start;gap:10px;font-weight:600;flex:1;cursor:pointer}
+.equip-check input{width:auto;min-height:auto;margin-top:3px;flex:0 0 auto;transform:scale(1.25)}
+.equip-price{color:#5a6b5d;font-weight:500;white-space:nowrap}
+.equip-qty{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600}
+.equip-qty input{width:62px;min-height:40px;padding:7px 8px}
+.equip-total{margin:0;font-weight:700;background:#f3f7f0;border-radius:8px;padding:10px 12px}
+.equip-error{margin:0;color:#a11;font-weight:700}
+@media (max-width:560px){.equip-price{white-space:normal}.equip-item{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -173,28 +186,32 @@
           <label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
         </div>
         <label>Address<input name="address" maxlength="200" required autocomplete="street-address" placeholder="e.g. 12 Main Street, Pahiatua"></label>
-        <label>Equipment
-          <select name="equipment" id="sel" required>
-            <option value="" disabled selected>Choose equipment</option>
-            <option>Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner ($35 / 6 hours)</option>
-            <option>STIHL RMA 448.3 PV Lawn Mower ($45 / day, $225 / 7 days)</option>
-            <option>STIHL FSA 110 R Battery Line Trimmer ($35 / day, $175 / 7 days)</option>
-            <option>Snapper 18V Cordless Chainsaw ($35 / day, $175 / 7 days)</option>
-            <option>Outdoor Table and 2 Chairs ($10 / day, $50 / 7 days)</option>
-            <option>Garden Hose Reel ($10 / day, $50 / 7 days)</option>
-            <option>Meta Quest 3S VR Headset ($30 / day, $150 / 7 days)</option>
-            <option>Bissell PowerForce Helix Vacuum ($15 / day, $75 / 7 days)</option>
-            <option>Over-Ear Headphones ($20 / day, $100 / 7 days)</option>
-            <option>Mako 3.6V Cordless Screwdriver Kit ($5 / day, $25 / 7 days)</option>
-            <option>Mi Portable Bluetooth Speaker ($10 / day, $50 / 7 days)</option>
-            <option>Step Ladder (3 step) ($5 / day, $25 / 7 days)</option>
-            <option>Petrol Can with Spout ($2 / day, $10 / 7 days)</option>
-            <option>Garden Rake ($4 / day, $20 / 7 days)</option>
-            <option>Drain Spade ($3 / day, $15 / 7 days)</option>
-            <option>Yellow Square Mouth Shovel ($3 / day, $15 / 7 days)</option>
-            <option>Other (tell us below)</option>
-          </select>
-        </label>
+        <fieldset class="equip-fieldset" id="equip-fieldset">
+          <legend>Equipment — tick one or more</legend>
+          <div class="equip-list">
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner ($35 / 6 hours)" data-name="Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner" data-rate="35" data-unit="6 hours" data-slug="bissell-proheat-2x-revolution-carpet-cleaner"><span>Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner <small class="equip-price" data-price-for="bissell-proheat-2x-revolution-carpet-cleaner">($35 / 6 hours)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_bissell-proheat-2x-revolution-carpet-cleaner" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="STIHL RMA 448.3 PV Lawn Mower ($45 / day, $225 / 7 days)" data-name="STIHL RMA 448.3 PV Lawn Mower" data-rate="45" data-unit="day" data-slug="stihl-rma-448-3-pv-lawn-mower"><span>STIHL RMA 448.3 PV Lawn Mower <small class="equip-price" data-price-for="stihl-rma-448-3-pv-lawn-mower">($45 / day, $225 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_stihl-rma-448-3-pv-lawn-mower" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for STIHL RMA 448.3 PV Lawn Mower"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="STIHL FSA 110 R Battery Line Trimmer ($35 / day, $175 / 7 days)" data-name="STIHL FSA 110 R Battery Line Trimmer" data-rate="35" data-unit="day" data-slug="stihl-fsa-110-r-line-trimmer"><span>STIHL FSA 110 R Battery Line Trimmer <small class="equip-price" data-price-for="stihl-fsa-110-r-line-trimmer">($35 / day, $175 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_stihl-fsa-110-r-line-trimmer" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for STIHL FSA 110 R Battery Line Trimmer"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Garden Hose Reel ($10 / day, $50 / 7 days)" data-name="Garden Hose Reel" data-rate="10" data-unit="day" data-slug="garden-hose-reel"><span>Garden Hose Reel <small class="equip-price" data-price-for="garden-hose-reel">($10 / day, $50 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_garden-hose-reel" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Garden Hose Reel"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Snapper 18V Cordless Chainsaw ($35 / day, $175 / 7 days)" data-name="Snapper 18V Cordless Chainsaw" data-rate="35" data-unit="day" data-slug="snapper-18v-cordless-chainsaw"><span>Snapper 18V Cordless Chainsaw <small class="equip-price" data-price-for="snapper-18v-cordless-chainsaw">($35 / day, $175 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_snapper-18v-cordless-chainsaw" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Snapper 18V Cordless Chainsaw"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Meta Quest 3S VR Headset ($30 / day, $150 / 7 days)" data-name="Meta Quest 3S VR Headset" data-rate="30" data-unit="day" data-slug="meta-quest-3s"><span>Meta Quest 3S VR Headset <small class="equip-price" data-price-for="meta-quest-3s">($30 / day, $150 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_meta-quest-3s" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Meta Quest 3S VR Headset"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Bissell PowerForce Helix Vacuum ($15 / day, $75 / 7 days)" data-name="Bissell PowerForce Helix Vacuum" data-rate="15" data-unit="day" data-slug="bissell-powerforce-helix-vacuum"><span>Bissell PowerForce Helix Vacuum <small class="equip-price" data-price-for="bissell-powerforce-helix-vacuum">($15 / day, $75 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_bissell-powerforce-helix-vacuum" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Bissell PowerForce Helix Vacuum"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Over-Ear Headphones ($20 / day, $100 / 7 days)" data-name="Over-Ear Headphones" data-rate="20" data-unit="day" data-slug="over-ear-headphones"><span>Over-Ear Headphones <small class="equip-price" data-price-for="over-ear-headphones">($20 / day, $100 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_over-ear-headphones" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Over-Ear Headphones"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Mako 3.6V Cordless Screwdriver Kit ($5 / day, $25 / 7 days)" data-name="Mako 3.6V Cordless Screwdriver Kit" data-rate="5" data-unit="day" data-slug="mako-36v-cordless-screwdriver-kit"><span>Mako 3.6V Cordless Screwdriver Kit <small class="equip-price" data-price-for="mako-36v-cordless-screwdriver-kit">($5 / day, $25 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_mako-36v-cordless-screwdriver-kit" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Mako 3.6V Cordless Screwdriver Kit"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Mi Portable Bluetooth Speaker ($10 / day, $50 / 7 days)" data-name="Mi Portable Bluetooth Speaker" data-rate="10" data-unit="day" data-slug="mi-portable-bluetooth-speaker"><span>Mi Portable Bluetooth Speaker <small class="equip-price" data-price-for="mi-portable-bluetooth-speaker">($10 / day, $50 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_mi-portable-bluetooth-speaker" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Mi Portable Bluetooth Speaker"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Step Ladder (3 step) ($5 / day, $25 / 7 days)" data-name="Step Ladder (3 step)" data-rate="5" data-unit="day" data-slug="step-ladder-3-step"><span>Step Ladder (3 step) <small class="equip-price" data-price-for="step-ladder-3-step">($5 / day, $25 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_step-ladder-3-step" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Step Ladder (3 step)"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Outdoor Table and 2 Chairs ($10 / day, $50 / 7 days)" data-name="Outdoor Table and 2 Chairs" data-rate="10" data-unit="day" data-slug="outdoor-table-and-2-chairs"><span>Outdoor Table and 2 Chairs <small class="equip-price" data-price-for="outdoor-table-and-2-chairs">($10 / day, $50 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_outdoor-table-and-2-chairs" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Outdoor Table and 2 Chairs"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Petrol Can with Spout ($2 / day, $10 / 7 days)" data-name="Petrol Can with Spout" data-rate="2" data-unit="day" data-slug="petrol-can-with-spout"><span>Petrol Can with Spout <small class="equip-price" data-price-for="petrol-can-with-spout">($2 / day, $10 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_petrol-can-with-spout" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Petrol Can with Spout"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Garden Rake ($4 / day, $20 / 7 days)" data-name="Garden Rake" data-rate="4" data-unit="day" data-slug="garden-rake"><span>Garden Rake <small class="equip-price" data-price-for="garden-rake">($4 / day, $20 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_garden-rake" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Garden Rake"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Drain Spade ($3 / day, $15 / 7 days)" data-name="Drain Spade" data-rate="3" data-unit="day" data-slug="drain-spade"><span>Drain Spade <small class="equip-price" data-price-for="drain-spade">($3 / day, $15 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_drain-spade" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Drain Spade"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Yellow Square Mouth Shovel ($3 / day, $15 / 7 days)" data-name="Yellow Square Mouth Shovel" data-rate="3" data-unit="day" data-slug="yellow-square-mouth-shovel"><span>Yellow Square Mouth Shovel <small class="equip-price" data-price-for="yellow-square-mouth-shovel">($3 / day, $15 / 7 days)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_yellow-square-mouth-shovel" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Yellow Square Mouth Shovel"></label></div>
+          <div class="equip-item"><label class="equip-check"><input type="checkbox" name="equipment_items" value="Other (tell us below) (price confirmed in reply)" data-name="Other (tell us below)" data-rate="0" data-unit="enquiry" data-slug="other"><span>Other (tell us below) <small class="equip-price" data-price-for="other">(price confirmed in reply)</small></span></label><label class="equip-qty">Qty<input type="number" name="qty_other" min="1" max="10" step="1" value="1" disabled aria-label="Quantity for Other (tell us below)"></label></div>
+          </div>
+          <p class="equip-error" id="equip-error" role="alert" hidden>Please tick at least one item.</p>
+          <p class="equip-total" id="equip-total" aria-live="polite">Estimated total: tick an item and choose dates. We confirm availability and the final total when we reply.</p>
+          <input type="hidden" name="equipment_summary" id="equipment-summary" value="">
+          <input type="hidden" name="estimated_total" id="estimated-total" value="">
+        </fieldset>
         <div class="row2">
           <label>Pick-up date<input type="date" name="pickup_date" id="d1" required></label>
           <label>Pick-up time<input type="time" name="pickup_time" id="t1" min="09:00" max="17:00" step="1800" required></label>
@@ -219,37 +236,80 @@
   </div>
 </main>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const params = new URLSearchParams(window.location.search);
-  const item = params.get("item");
-  const select = document.getElementById("sel");
-  if (item && select) {
-    const q = item.trim().toLowerCase();
-    const match = Array.from(select.options).find(
-      (opt) => opt.textContent.trim().toLowerCase().includes(q)
-    );
-    if (match) select.value = match.value;
-  }
-});
-</script>
+
 
 <script>
-// Rates single source of truth: /rates.json (static options are the offline fallback).
+// Multi-item booking: tick one or more items, quantity, estimated total.
+// Weekly logic: full-day items 7 days charged as 5 (cap 5 per 7-day block).
+// Carpet cleaner ($35/6 hours) is excluded from weekly; estimate counts one
+// 6-hour session per hire day. Final total confirmed in reply.
 (function(){
-  function money(v){ return "$" + (Number(v)%1===0 ? String(Number(v)) : Number(v).toFixed(2)); }
-  fetch("../rates.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(data){
-    var sel=document.getElementById("sel"); if(!sel) return;
-    (data.items||[]).forEach(function(it){
-      for(var i=0;i<sel.options.length;i++){
-        var t=sel.options[i].text;
-        if(t.indexOf(it.name+" (")===0){
-          sel.options[i].text=it.name+" ("+money(it.rate)+" / "+(it.unit==="day"?"day, "+money(it.rate*5)+" / 7 days":it.unit)+")";
-        }
-      }
+  var fs=document.getElementById('equip-fieldset'); if(!fs) return;
+  var form=fs.closest('form'), totalEl=document.getElementById('equip-total'),
+      errEl=document.getElementById('equip-error'),
+      sumEl=document.getElementById('equipment-summary'),
+      estEl=document.getElementById('estimated-total');
+  function money(v){return '$'+(Number(v)%1===0?String(Number(v)):Number(v).toFixed(2));}
+  function days(){
+    var d1=document.getElementById('d1'), d2=document.getElementById('d2');
+    if(!d1||!d1.value) return 1;
+    if(!d2||!d2.value) return 1;
+    var ms=Date.parse(d2.value)-Date.parse(d1.value);
+    if(isNaN(ms)||ms<0) return -1;
+    return Math.max(1, Math.round(ms/86400000));
+  }
+  function chargeUnits(d){ var w=Math.floor(d/7), r=d%7; return w*5+Math.min(r,5); }
+  function update(){
+    var d=days(), lines=[], total=0, any=false, unpriced=false;
+    fs.querySelectorAll('input[name="equipment_items"]').forEach(function(cb){
+      var qty=fs.querySelector('input[name="qty_'+cb.dataset.slug+'"]');
+      if(qty) qty.disabled=!cb.checked;
+      if(!cb.checked) return;
+      any=true;
+      var q=qty?Math.max(1,Math.min(10,parseInt(qty.value,10)||1)):1;
+      var rate=parseFloat(cb.dataset.rate)||0, unit=cb.dataset.unit;
+      if(!rate){ unpriced=true; lines.push(cb.dataset.name+' x'+q+' (price confirmed in reply)'); return; }
+      var units=(unit==='day')?chargeUnits(Math.max(d,1)):Math.max(d,1);
+      var line=rate*q*units; total+=line;
+      lines.push(cb.dataset.name+' x'+q+' — '+money(rate)+'/'+unit+' = '+money(line));
     });
-  }).catch(function(){});
+    if(errEl) errEl.hidden=any;
+    if(sumEl) sumEl.value=lines.join('; ');
+    if(estEl) estEl.value=any?money(total)+(unpriced?' plus unpriced items':''):'';
+    if(totalEl){
+      if(!any) totalEl.textContent='Estimated total: tick an item and choose dates. We confirm availability and the final total when we reply.';
+      else if(d<0) totalEl.textContent='Return date is before pick-up date — please fix the dates. We confirm the final total when we reply.';
+      else totalEl.textContent='Estimated total for '+d+(d===1?' day':' days')+': '+money(total)+(unpriced?' plus items priced in our reply':'')+'. Weekly 7-for-5 applied to full-day items; carpet cleaner charged per 6-hour session. We confirm availability and the final total when we reply.';
+    }
+    return any && d>=0;
+  }
+  fs.addEventListener('change',update); fs.addEventListener('input',update);
+  ['d1','d2'].forEach(function(id){var el=document.getElementById(id); if(el){el.addEventListener('change',update); el.addEventListener('input',update);}});
+  if(form) form.addEventListener('submit',function(e){
+    if(!update()){ e.preventDefault(); if(errEl){errEl.hidden=false;} fs.scrollIntoView({behavior:'smooth',block:'center'}); }
+  });
+  // Pre-tick from ?item= link
+  var item=new URLSearchParams(window.location.search).get('item');
+  if(item){
+    var q=item.trim().toLowerCase();
+    fs.querySelectorAll('input[name="equipment_items"]').forEach(function(cb){
+      if(cb.dataset.name.toLowerCase()===q||cb.dataset.name.toLowerCase().indexOf(q)>=0) cb.checked=true;
+    });
+  }
+  // Refresh prices from rates.json (single source of truth)
+  var ratesUrl=window.location.pathname.indexOf('/book')===0?'../rates.json':'rates.json';
+  fetch(ratesUrl,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(data){
+    (data.items||[]).forEach(function(it){
+      var cb=fs.querySelector('input[data-slug="'+it.id+'"]'); if(!cb) return;
+      cb.dataset.rate=it.rate; cb.dataset.unit=it.unit; cb.dataset.name=it.name;
+      var price=money(it.rate)+' / '+it.unit+(it.unit==='day'?', '+money(it.rate*5)+' / 7 days':'');
+      cb.value=it.name+' ('+price+')';
+      var lab=fs.querySelector('[data-price-for="'+it.id+'"]'); if(lab) lab.textContent='('+price+')';
+    });
+    update();
+  }).catch(function(){update();});
+  update();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70cee87de2cabc2',t:'MTc5ODQyMjgxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70cee87de2cabc2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
