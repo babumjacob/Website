@@ -88,6 +88,7 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
         var box=card.querySelector(".rates");
         if(box){
           var html="<span><small>"+unitLabel(it.unit)+"</small><b>"+money(it.rate)+"</b></span>";
+          if(it.unit==="day") html+="<span><small>7 days</small><b>"+money(it.rate*5)+"</b></span>";
           if(it.id==="meta-quest-3s") html+="<span><small>Bond</small><b>"+money(it.bond||0)+"</b></span>";
           box.innerHTML=html;
         }
@@ -122,7 +123,7 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
     "mi-portable-bluetooth-speaker":{name:"Mi Portable Bluetooth Speaker",rate:10,unit:"day",bond:0},
     "outdoor-table-and-2-chairs":{name:"Outdoor Table and 2 Chairs",rate:10,unit:"day",bond:0},
     "over-ear-headphones":{name:"Over-Ear Headphones",rate:20,unit:"day",bond:0},
-    "bissell-proheat-2x-revolution-carpet-cleaner":{name:"Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",rate:40,unit:"6 hours",bond:65},
+    "bissell-proheat-2x-revolution-carpet-cleaner":{name:"Bissell ProHeat 2X Revolution Carpet & Upholstery Cleaner",rate:35,unit:"6 hours",bond:65},
     "bissell-powerforce-helix-vacuum":{name:"Bissell PowerForce Helix Vacuum",rate:15,unit:"day",bond:50},
     "garden-hose-reel":{name:"Garden Hose Reel",rate:10,unit:"day",bond:40},
     "garden-rake":{name:"Garden Rake",rate:4,unit:"day",bond:0},
@@ -136,10 +137,10 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
   }
   function specialDay(y,m,d){
     var md=(m<10?"0":"")+m+"-"+(d<10?"0":"")+d;
-    var open="Open every day 9am–5pm in Pahiatua. Listed rates, no GST charged.";
+    var open="Open every day 9am–5pm in Pahiatua.";
     var days={
       "12-25":{title:"Christmas Special",note:"Merry Christmas! Open Christmas Day 9am–5pm in Pahiatua.",picks:["stihl-fsa-110-r-line-trimmer","meta-quest-3s"]},
-      "12-26":{title:"Boxing Day Picks",note:"Open Boxing Day 9am–5pm in Pahiatua. Listed rates, no GST charged.",picks:["stihl-rma-448-3-pv-lawn-mower","stihl-fsa-110-r-line-trimmer"]},
+      "12-26":{title:"Boxing Day Picks",note:"Open Boxing Day 9am–5pm in Pahiatua.",picks:["stihl-rma-448-3-pv-lawn-mower","stihl-fsa-110-r-line-trimmer"]},
       "12-31":{title:"New Year's Eve Picks",note:open,picks:["mi-portable-bluetooth-speaker","meta-quest-3s"]},
       "01-01":{title:"New Year's Day Picks",note:"Happy New Year! "+open,picks:["mi-portable-bluetooth-speaker","outdoor-table-and-2-chairs"]},
       "01-02":{title:"New Year Holiday Picks",note:open,picks:["outdoor-table-and-2-chairs","mi-portable-bluetooth-speaker"]},
@@ -166,7 +167,7 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
     if(sp) return sp;
     var ids=items&&items.length?items.map(function(i){return i.id;}):Object.keys(FALLBACK);
     var start=(dayOfYear(y,m,d)-1)%ids.length;
-    return {title:"Today's Hire Picks",note:"Open every day 9am–5pm in Pahiatua. Listed rates, no GST charged.",picks:[ids[start],ids[(start+1)%ids.length]]};
+    return {title:"Today's Hire Picks",note:"Open every day 9am–5pm in Pahiatua.",picks:[ids[start],ids[(start+1)%ids.length]]};
   }
   function nzToday(){
     var parts=new Intl.DateTimeFormat("en-NZ",{timeZone:"Pacific/Auckland",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());

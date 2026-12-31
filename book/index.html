@@ -160,6 +160,7 @@
       <h1>Book equipment</h1>
       <p class="sub">1 Edward Street, Pahiatua &bull; Open every day 9am to 5pm &bull; <a href="sms:+64224155161" style="color:inherit;font-weight:600">Message us</a></p>
 
+      <p class="sub">Weekly hire: 7 days for the price of 5 on full-day items (carpet cleaner excluded). Choose your pick-up and return dates — we confirm the weekly total when we reply.</p>
       <form action="https://formsubmit.co/f71697b616c2d79c750c06c076fe88ca" method="POST">
         <input type="hidden" name="_subject" value="New hire enquiry from completehire.co.nz/book.html">
         <input type="hidden" name="_captcha" value="false">
@@ -176,21 +177,21 @@
           <select name="equipment" id="sel" required>
             <option value="" disabled selected>Choose equipment</option>
             <option>Bissell ProHeat 2X Revolution Carpet &amp; Upholstery Cleaner ($35 / 6 hours)</option>
-            <option>STIHL RMA 448.3 PV Lawn Mower ($45 / day)</option>
-            <option>STIHL FSA 110 R Battery Line Trimmer ($35 / day)</option>
-            <option>Snapper 18V Cordless Chainsaw ($35 / day)</option>
-            <option>Outdoor Table and 2 Chairs ($10 / day)</option>
-            <option>Garden Hose Reel ($10 / day)</option>
-            <option>Meta Quest 3S VR Headset ($30 / day, no bond)</option>
-            <option>Bissell PowerForce Helix Vacuum ($15 / day)</option>
-            <option>Over-Ear Headphones ($20 / day)</option>
-            <option>Mako 3.6V Cordless Screwdriver Kit ($5 / day)</option>
-            <option>Mi Portable Bluetooth Speaker ($10 / day)</option>
-            <option>Step Ladder (3 step) ($5 / day)</option>
-            <option>Petrol Can with Spout ($2 / day)</option>
-            <option>Garden Rake ($4 / day)</option>
-            <option>Drain Spade ($3 / day)</option>
-            <option>Yellow Square Mouth Shovel ($3 / day)</option>
+            <option>STIHL RMA 448.3 PV Lawn Mower ($45 / day, $225 / 7 days)</option>
+            <option>STIHL FSA 110 R Battery Line Trimmer ($35 / day, $175 / 7 days)</option>
+            <option>Snapper 18V Cordless Chainsaw ($35 / day, $175 / 7 days)</option>
+            <option>Outdoor Table and 2 Chairs ($10 / day, $50 / 7 days)</option>
+            <option>Garden Hose Reel ($10 / day, $50 / 7 days)</option>
+            <option>Meta Quest 3S VR Headset ($30 / day, $150 / 7 days, no bond)</option>
+            <option>Bissell PowerForce Helix Vacuum ($15 / day, $75 / 7 days)</option>
+            <option>Over-Ear Headphones ($20 / day, $100 / 7 days)</option>
+            <option>Mako 3.6V Cordless Screwdriver Kit ($5 / day, $25 / 7 days)</option>
+            <option>Mi Portable Bluetooth Speaker ($10 / day, $50 / 7 days)</option>
+            <option>Step Ladder (3 step) ($5 / day, $25 / 7 days)</option>
+            <option>Petrol Can with Spout ($2 / day, $10 / 7 days)</option>
+            <option>Garden Rake ($4 / day, $20 / 7 days)</option>
+            <option>Drain Spade ($3 / day, $15 / 7 days)</option>
+            <option>Yellow Square Mouth Shovel ($3 / day, $15 / 7 days)</option>
             <option>Other (tell us below)</option>
           </select>
         </label>
@@ -243,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
       for(var i=0;i<sel.options.length;i++){
         var t=sel.options[i].text;
         if(t.indexOf(it.name+" (")===0){
-          sel.options[i].text=it.name+" ("+money(it.rate)+" / "+(it.unit==="day"?"day":it.unit)+(it.id==="meta-quest-3s" ? ((it.bond||0)>0 ? ", "+money(it.bond)+" bond" : ", no bond") : "")+")";
+          sel.options[i].text=it.name+" ("+money(it.rate)+" / "+(it.unit==="day"?"day, "+money(it.rate*5)+" / 7 days":it.unit)+(it.id==="meta-quest-3s" ? ((it.bond||0)>0 ? ", "+money(it.bond)+" bond" : ", no bond") : "")+")";
         }
       }
     });
