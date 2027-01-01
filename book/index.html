@@ -211,6 +211,7 @@
           <p class="equip-total" id="equip-total" aria-live="polite">Estimated total: tick an item and choose dates. We confirm availability and the final total when we reply.</p>
           <input type="hidden" name="equipment_summary" id="equipment-summary" value="">
           <input type="hidden" name="estimated_total" id="estimated-total" value="">
+          <input type="hidden" name="booking_ref" id="booking-ref" value="">
         </fieldset>
         <div class="row2">
           <label>Pick-up date<input type="date" name="pickup_date" id="d1" required></label>
@@ -269,7 +270,7 @@
       var q=qty?Math.max(1,Math.min(10,parseInt(qty.value,10)||1)):1;
       var rate=parseFloat(cb.dataset.rate)||0, unit=cb.dataset.unit;
       if(!rate){ unpriced=true; lines.push(cb.dataset.name+' x'+q+' (price confirmed in reply)'); return; }
-      var units=(unit==='day')?chargeUnits(Math.max(d,1)):Math.max(d,1);
+      var units=(unit==='pack'||unit==='enquiry')?1:Math.max(d,1);
       var line=rate*q*units; total+=line;
       lines.push(cb.dataset.name+' x'+q+' — '+money(rate)+'/'+unit+' = '+money(line));
     });
@@ -285,8 +286,36 @@
   }
   fs.addEventListener('change',update); fs.addEventListener('input',update);
   ['d1','d2'].forEach(function(id){var el=document.getElementById(id); if(el){el.addEventListener('change',update); el.addEventListener('input',update);}});
+  var bookingKey='bk-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
   if(form) form.addEventListener('submit',function(e){
-    if(!update()){ e.preventDefault(); if(errEl){errEl.hidden=false;} fs.scrollIntoView({behavior:'smooth',block:'center'}); }
+    if(!update()){ e.preventDefault(); if(errEl){errEl.hidden=false;} fs.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    // Create a pending draft in the Complete Hire app first, then send the
+    // FormSubmit email as notification/fallback either way.
+    e.preventDefault();
+    var btn=form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
+    var fd=new FormData(form), items=[];
+    fs.querySelectorAll('input[name="equipment_items"]:checked').forEach(function(cb){
+      var qty=fs.querySelector('input[name="qty_'+cb.dataset.slug+'"]');
+      items.push({id:cb.dataset.slug, qty:qty?Math.max(1,Math.min(10,parseInt(qty.value,10)||1)):1});
+    });
+    var payload={
+      name:fd.get('name')||'', phone:fd.get('phone')||'', email:fd.get('email')||'',
+      address:fd.get('address')||'', message:fd.get('message')||'',
+      pickup_date:fd.get('pickup_date')||'', pickup_time:fd.get('pickup_time')||'',
+      return_date:fd.get('return_date')||'', agreed_to_hire_terms:!!fd.get('agreed_to_hire_terms'),
+      website:fd.get('_honey')||'', booking_key:bookingKey, items:items
+    };
+    var done=false;
+    function sendEmail(){ if(done) return; done=true; form.submit(); }
+    var timer=setTimeout(sendEmail,8000);
+    fetch('https://completehire.hirepahiatua.workers.dev/api/booking-draft',{
+      method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(payload)
+    }).then(function(r){ return r.json().catch(function(){return {};}); }).then(function(j){
+      if(j && j.ok && j.booking_ref && j.booking_ref!=='received'){
+        var refEl=document.getElementById('booking-ref'); if(refEl) refEl.value=j.booking_ref;
+      }
+    }).catch(function(){}).then(function(){ clearTimeout(timer); sendEmail(); });
   });
   // Pre-tick from ?item= link
   var item=new URLSearchParams(window.location.search).get('item');
