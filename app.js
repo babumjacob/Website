@@ -124,7 +124,6 @@ document.querySelectorAll('.card .rates').forEach(rateBox => {
       "12-26":{title:"Boxing Day Picks",note:"Open Boxing Day 9am–5pm in Pahiatua.",picks:["stihl-rma-448-3-pv-lawn-mower","stihl-fsa-110-r-line-trimmer"]},
       "12-31":{title:"New Year's Eve Picks",note:open,picks:["mi-portable-bluetooth-speaker","meta-quest-3s"]},
       "01-01":{title:"New Year's Day Picks",note:"Happy New Year! "+open,picks:["mi-portable-bluetooth-speaker","outdoor-table-and-2-chairs"]},
-      "01-02":{title:"New Year Holiday Picks",note:open,picks:["outdoor-table-and-2-chairs","mi-portable-bluetooth-speaker"]},
       "02-06":{title:"Waitangi Day Picks",note:open,picks:["outdoor-table-and-2-chairs","mi-portable-bluetooth-speaker"]},
       "02-14":{title:"Valentine's Day Picks",note:open,picks:["mi-portable-bluetooth-speaker","over-ear-headphones"]},
       "03-08":{title:"International Women's Day Picks",note:open,picks:["meta-quest-3s","mi-portable-bluetooth-speaker"]},
